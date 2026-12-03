@@ -1,4 +1,5 @@
 import type { Media, MediaType } from "@/types/media";
+import { mockResponse } from "@/lib/mock-data";
 
 const BASE = process.env.TMDB_BASE_URL ?? "https://api.themoviedb.org/3";
 
@@ -23,6 +24,7 @@ export interface Raw {
 type Params = Record<string, string | number | undefined>;
 
 export async function tmdb<T>(path: string, params: Params = {}): Promise<T> {
+  if (!process.env.TMDB_API_TOKEN?.startsWith("eyJ")) return mockResponse(path, params) as T;
   const url = new URL(BASE + path);
   url.searchParams.set("language", "tr-TR");
   for (const [k, v] of Object.entries(params)) {
