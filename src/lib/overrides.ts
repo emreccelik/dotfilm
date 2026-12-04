@@ -12,8 +12,8 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
 
   "movie:1003596":{
     poster: "https://image.tmdb.org/t/p/original/lqISQ00iIpuykH922MxBlpvdCz2.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/cFKNpdyzdE1HMFeiCXEoVrY9IEH.jpg",
-  }, //brand new day
+    backdrop: "https://image.tmdb.org/t/p/original/s4v0UX1anfXm0UvloLsTTJ4v222.jpg",
+  }, //doomsday
 
 
 
