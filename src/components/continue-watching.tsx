@@ -6,9 +6,10 @@ import { Button } from "@/components/ui/button";
 import ContinueCard from "@/components/continue-card";
 import { useLibrary } from "@/components/library-provider";
 import { isFinished } from "@/lib/library-utils";
+import { toMedia } from "@/lib/library-utils";
 
 export default function ContinueWatching() {
-  const { items } = useLibrary();
+  const { items, toggle } = useLibrary();
   const ref = useRef<HTMLDivElement>(null);
   const list = items.filter((i) => i.list_type === "history" && !isFinished(i)).slice(0, 12);
 
@@ -38,7 +39,7 @@ export default function ContinueWatching() {
       </div>
       <div ref={ref} className="no-scrollbar flex gap-3 overflow-x-auto scroll-smooth px-1 py-3 md:gap-4">
         {list.map((i) => (
-          <ContinueCard key={`${i.media_type}-${i.tmdb_id}`} item={i} className="w-64 shrink-0 md:w-80" />
+          <ContinueCard key={`${i.media_type}-${i.tmdb_id}`} item={i} onRemove={() => toggle("history", toMedia(i))} className="w-64 shrink-0 md:w-80" />
         ))}
       </div>
     </section>

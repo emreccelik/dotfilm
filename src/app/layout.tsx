@@ -22,16 +22,24 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <ClerkProvider
       localization={trTR}
       appearance={{
-        variables: {
-  colorPrimary: "#ffffff",
-  colorPrimaryForeground: "#000000",
-  colorBackground: "#0a0a0a",
-  colorForeground: "#fafafa",
-  colorInput: "#171717",
-  colorInputForeground: "#fafafa",
-  borderRadius: "0.75rem",
-},
-      }}
+  cssLayerName: "clerk",
+  variables: {
+    colorPrimary: "#ffffff",
+    colorPrimaryForeground: "#000000",
+    colorBackground: "#0a0a0a",
+    colorForeground: "#fafafa",
+    colorInput: "#171717",
+    colorInputForeground: "#fafafa",
+    borderRadius: "0.75rem",
+  },
+  elements: {
+    modalBackdrop: "bg-black/80 backdrop-blur-sm",
+    card: "bg-neutral-950 border border-white/10 shadow-2xl",
+    formButtonPrimary: "bg-white text-black hover:bg-white/80 shadow-none",
+    socialButtonsBlockButton: "bg-neutral-900 border-white/10 hover:bg-neutral-800",
+    footerActionLink: "text-white underline",
+  },
+}}
     >
       <html lang="tr" className="dark">
         <body className={`${inter.className} bg-black text-neutral-200 antialiased`}>

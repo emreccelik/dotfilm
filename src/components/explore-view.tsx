@@ -14,6 +14,7 @@ import { COUNTRIES, MOVIE_GENRES, TV_GENRES } from "@/lib/genres";
 import { img } from "@/lib/image";
 import { cn } from "@/lib/utils";
 import type { Media, Person } from "@/types/media";
+import PersonModal from "@/components/person-modal";
 
 type Kind = "movie" | "tv" | "person";
 type Item = Media | Person;
@@ -67,11 +68,11 @@ function Pick({ value, onChange, options, disabled }: { value: string; onChange:
   );
 }
 
-function PersonCard({ person }: { person: Person }) {
+function PersonCard({ person, onClick }: { person: Person; onClick: () => void }) {
   const src = img(person.profile_path, "w342");
   return (
-    <div>
-      <div className="relative aspect-2/3 w-full overflow-hidden rounded-lg bg-neutral-900 ring-1 ring-white/10">
+    <button type="button" onClick={onClick} className="group block w-full text-left">
+      <div className="relative aspect-2/3 w-full overflow-hidden rounded-lg bg-neutral-900 ring-1 ring-white/10 transition duration-300 group-hover:scale-105 group-hover:ring-white/40">
         {src ? (
           <Image src={src} alt={person.name} fill sizes="(min-width: 768px) 11rem, 9rem" className="object-cover" />
         ) : (
@@ -79,7 +80,7 @@ function PersonCard({ person }: { person: Person }) {
         )}
       </div>
       <p className="mt-2 truncate text-xs text-neutral-300">{person.name}</p>
-    </div>
+    </button>
   );
 }
 
@@ -100,6 +101,7 @@ export default function ExploreView({ initialType, initialGenre, initialQuery }:
   const [year, setYear] = useState("all");
   const [country, setCountry] = useState("all");
   const [showFilters, setShowFilters] = useState(false);
+  const [person, setPerson] = useState<Person | null>(null);
 
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);
@@ -244,9 +246,9 @@ export default function ExploreView({ initialType, initialGenre, initialQuery }:
       <section className="min-w-0 flex-1">
         <h1 className="mb-5 text-2xl font-bold text-white md:text-3xl">{heading} Keşfet</h1>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-6">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 md:gap-3 lg:grid-cols-7 xl:grid-cols-8 2xl:grid-cols-10">
           {items.map((item) =>
-            item.media_type === "person" ? <PersonCard key={keyOf(item)} person={item} /> : <PosterCard key={keyOf(item)} media={item} />,
+            item.media_type === "person" ? <PersonCard key={keyOf(item)} person={item} onClick={() => setPerson(item)} /> : <PosterCard key={keyOf(item)} media={item} />,
           )}
           {loading && items.length === 0 &&
             Array.from({ length: 12 }, (_, i) => <Skeleton key={i} className="aspect-2/3 w-full rounded-lg bg-neutral-900" />)}
@@ -258,6 +260,7 @@ export default function ExploreView({ initialType, initialGenre, initialQuery }:
           {loading && items.length > 0 && <Loader2 className="size-5 animate-spin text-neutral-500" />}
         </div>
       </section>
+            <PersonModal person={person} onClose={() => setPerson(null)} />
     </div>
   );
 }

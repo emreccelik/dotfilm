@@ -1,5 +1,6 @@
 import type { Media, MediaType } from "@/types/media";
 import { mockResponse } from "@/lib/mock-data";
+import { OVERRIDES } from "@/lib/overrides";
 
 const BASE = process.env.TMDB_BASE_URL ?? "https://api.themoviedb.org/3";
 
@@ -48,13 +49,14 @@ function fmtRuntime(min?: number) {
 export function normalize(r: Raw, type?: MediaType): Media {
   const t: MediaType = type ?? (r.media_type === "tv" ? "tv" : "movie");
   const date = r.release_date || r.first_air_date || "";
+  const o = OVERRIDES[`${t}:${r.id}`];
   return {
     id: r.id,
     media_type: t,
     title: r.title ?? r.name ?? "İsimsiz",
     overview: r.overview ?? "",
-    poster_path: r.poster_path ?? null,
-    backdrop_path: r.backdrop_path ?? null,
+    poster_path: o?.poster ?? r.poster_path ?? null,
+    backdrop_path: o?.backdrop ?? r.backdrop_path ?? null,
     vote_average: r.vote_average ?? 0,
     year: date.slice(0, 4),
     genre_ids: r.genre_ids ?? r.genres?.map((g) => g.id) ?? [],
