@@ -55,8 +55,9 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
               {m.backdrop_path && (
                 <Image src={img(m.backdrop_path, "w1280")!} alt="" fill sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
               )}
-              <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/50 to-transparent" />
               <div className="absolute inset-0 bg-linear-to-r from-neutral-950/60 to-transparent" />
+              <div className="absolute inset-x-0 -bottom-px h-4 bg-neutral-950" />
               <div className="absolute inset-x-4 bottom-3 space-y-1 md:inset-x-8 md:bottom-5">
                 <DialogTitle className="text-2xl font-bold text-white drop-shadow-lg md:text-4xl">{m.title}</DialogTitle>
                 <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-300 drop-shadow md:text-sm">
