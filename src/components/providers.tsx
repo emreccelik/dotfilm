@@ -21,7 +21,11 @@ export default function Providers({ children }: { children: ReactNode }) {
         {children}
         <Toaster
           position="bottom-right"
-          toastOptions={{ style: { background: "#171717", color: "#fafafa", border: "1px solid #262626" } }}
+          toastOptions={{
+  style: { background: "#171717", color: "#fafafa", border: "1px solid #262626" },
+  success: { icon: null },
+  error: { icon: null },
+}}
         />
       </MediaProvider>
     </LibraryProvider>

@@ -68,7 +68,7 @@ export default function Hero({ items }: { items: Media[] }) {
             <Play className="fill-current" /> Play
           </Button>
           <Button size="icon" variant="outline" aria-label="İzleme listesine ekle" onClick={() => lib.toggle("watchlist", m)} className={cn(circle, saved && "border-white bg-white text-black hover:bg-white/80 hover:text-black")}>
-            <Bookmark className={cn("size-5", saved && "fill-current")} />
+            <Bookmark className={cn("size-5", saved && "border-white bg-white/25 hover:bg-white/35")} />
           </Button>
           <Button size="icon" variant="outline" aria-label="Detaylar" onClick={() => openInfo(m)} className={circle}>
             <Info className="size-5" />

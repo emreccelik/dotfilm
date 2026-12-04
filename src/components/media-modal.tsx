@@ -29,7 +29,7 @@ function Circle({ active, label, onClick, children }: { active: boolean; label: 
       onClick={onClick}
       className={cn(
         "size-10 rounded-full border-white/30 bg-black/40 text-white hover:bg-white/10 hover:text-white",
-        active && "border-white bg-white text-black hover:bg-white/80 hover:text-black",
+        active && "border-white bg-white/20 text-white hover:bg-white/30 hover:text-white",
       )}
     >
       {children}
@@ -60,7 +60,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
 
   return (
     <Dialog open={!!media} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="flex h-[90dvh] max-h-[900px] flex-col gap-0 overflow-hidden border-white/10 bg-neutral-950 p-0 sm:max-w-3xl">
+      <DialogContent className="flex h-[90dvh] max-h-225px flex-col gap-0 overflow-hidden border-white/10 bg-neutral-950 p-0 sm:max-w-3xl">
         {m && (
           <>
             <DialogDescription className="sr-only">{m.title} detayları</DialogDescription>
@@ -98,7 +98,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
                   <Heart className={cn("size-4", on("favorite") && "fill-current")} />
                 </Circle>
                 <Circle label="İzledim" active={on("watched")} onClick={() => lib.toggle("watched", m)}>
-                  <Eye className="size-4" />
+                  <Eye className={cn("size-4", on("watched") && "stroke-3")} />
                 </Circle>
               </div>
 

@@ -17,11 +17,11 @@ interface PlayInfo {
   duration?: number;
 }
 
-const LABEL: Record<ListType, string> = {
-  watchlist: "İzleme Listesi",
-  favorite: "Favoriler",
-  watched: "İzlenenler",
-  history: "Geçmiş",
+const MESSAGES: Record<ListType, { add: string; remove: string }> = {
+  watchlist: { add: "İzleme listesine eklendi", remove: "İzleme listesinden kaldırıldı" },
+  favorite: { add: "Favorilere eklendi", remove: "Favorilerden kaldırıldı" },
+  watched: { add: "İzlenenlere eklendi", remove: "İzlenenlerden kaldırıldı" },
+  history: { add: "Geçmişe eklendi", remove: "Geçmişten kaldırıldı" },
 };
 
 interface Ctx {
@@ -125,7 +125,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         } else {
           await post(entry);
         }
-        toast.success(`${LABEL[list]}: ${exists ? "kaldırıldı" : "eklendi"}`);
+        toast.success(exists ? MESSAGES[list].remove : MESSAGES[list].add);
       } catch (e) {
         setItems((prev) => (exists ? [entry, ...prev] : prev.filter((i) => !same(i, list, m))));
         toast.error(e instanceof Error && e.message ? `İşlem başarısız: ${e.message}` : "İşlem başarısız oldu");
