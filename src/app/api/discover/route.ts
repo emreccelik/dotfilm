@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { normalize, tmdb, type Raw } from "@/lib/tmdb";
 import type { MediaType } from "@/types/media";
-import { getCatalog } from "@/lib/catalog";
 
 interface RawPerson {
   id: number;
@@ -42,23 +41,6 @@ export async function GET(req: NextRequest) {
     const country = sp.get("country") ?? undefined;
     const sort = sp.get("sort") ?? "popularity.desc";
 
-        if (process.env.TMDB_LIST_ID) {
-      const needle = q.toLocaleLowerCase("tr");
-      let r = (await getCatalog()).filter((m) => m.media_type === t);
-      if (needle) r = r.filter((m) => m.title.toLocaleLowerCase("tr").includes(needle));
-      if (genre) r = r.filter((m) => m.genre_ids.includes(Number(genre)));
-      if (rating) r = r.filter((m) => m.vote_average >= rating);
-      if (year) r = r.filter((m) => m.year === year);
-      const by = {
-        "popularity.desc": (a: typeof r[number], b: typeof r[number]) => b.popularity - a.popularity,
-        "vote_average.desc": (a: typeof r[number], b: typeof r[number]) => b.vote_average - a.vote_average,
-        "date.desc": (a: typeof r[number], b: typeof r[number]) => b.year.localeCompare(a.year),
-        "date.asc": (a: typeof r[number], b: typeof r[number]) => a.year.localeCompare(b.year),
-      }[sort] ?? (() => 0);
-      r = [...r].sort(by);
-      const pg = Number(page);
-      return NextResponse.json({ results: r.slice((pg - 1) * 20, pg * 20), total_pages: Math.max(1, Math.ceil(r.length / 20)) });
-    }
 
     // Arama varken TMDB filtrelerin hepsini desteklemez: tür + puanı biz süzeriz.
     if (q) {
