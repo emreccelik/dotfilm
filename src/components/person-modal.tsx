@@ -33,7 +33,7 @@ export default function PersonModal({ person, onClose }: { person: Person | null
 
   return (
     <Dialog open={!!person} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-dvh gap-0 overflow-y-auto border-white/10 bg-neutral-950 p-4 sm:max-w-4xl md:p-8">
+      <DialogContent className="custom-scrollbar max-h-dvh gap-0 overflow-y-auto border-white/10 bg-neutral-950 p-4 sm:max-w-4xl md:p-8">
         <DialogDescription className="sr-only">Oyuncu bilgisi ve filmografisi</DialogDescription>
         {person && (
           <div className="flex flex-col gap-6 md:flex-row">
@@ -50,7 +50,7 @@ export default function PersonModal({ person, onClose }: { person: Person | null
 
             <div className="min-w-0 flex-1 space-y-3">
               <h3 className="text-lg font-semibold text-white">Film ve Diziler</h3>
-              <div className="grid max-h-96 grid-cols-3 gap-3 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-4">
+              <div className="custom-scrollbar grid max-h-96 grid-cols-3 gap-3 overflow-y-auto overscroll-contain pr-2 sm:grid-cols-4">
                 {loading
                   ? Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-2/3 w-full rounded-lg bg-neutral-900" />)
                   : credits.map((m) => {
