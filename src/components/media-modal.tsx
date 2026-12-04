@@ -51,7 +51,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
           <>
             <DialogDescription className="sr-only">{m.title} detayları</DialogDescription>
 
-            <div className={cn("relative w-full shrink-0 bg-neutral-900", m.media_type === "tv" ? "aspect-video md:aspect-21/9" : "aspect-video")}>
+            <div className={cn("relative w-full shrink-0 bg-neutral-900", m.media_type === "tv" ? "h-48 sm:h-56 md:h-64" : "aspect-video")}>
               {m.backdrop_path && (
                 <Image src={img(m.backdrop_path, "w1280")!} alt="" fill sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
               )}
@@ -72,7 +72,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
               </div>
             </div>
 
-            <div className={cn("flex min-h-0 flex-col gap-4 overflow-y-auto p-4 md:gap-5 md:p-8 md:pt-4", m.media_type === "tv" ? "flex-1" : "flex-none md:pb-6")}>
+            <div className={cn("-mt-px flex min-h-0 flex-col gap-4 overflow-y-auto p-4 md:gap-5 md:p-8 md:pt-4", m.media_type === "tv" ? "flex-1" : "flex-none md:pb-6")}>
               <div className="flex items-center gap-2">
                 <Button onClick={() => onPlay(m)} className="h-10 rounded-full bg-white px-6 text-black hover:bg-white/80">
                   <Play className="fill-current" /> {lib.getHistory(m) ? "Devam Et" : "Oynat"}
