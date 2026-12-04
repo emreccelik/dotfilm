@@ -54,7 +54,7 @@ export default function EpisodeList({ tvId, onPlay }: Props) {
   const options = seasons.map((s) => ({ value: String(s.number), label: `Sezon ${s.number}` }));
 
   return (
-    <div className="flex min-h-64 flex-1 flex-col gap-4">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       <hr className="border-white/10" />
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-semibold text-white md:text-xl">Bölümler</h3>
