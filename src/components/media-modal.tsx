@@ -60,12 +60,12 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
 
   return (
     <Dialog open={!!media} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-dvh gap-0 overflow-y-auto border-white/10 bg-neutral-950 p-0 sm:max-w-3xl">
+      <DialogContent className="flex max-h-dvh flex-col gap-0 overflow-hidden border-white/10 bg-neutral-950 p-0 sm:max-w-3xl">
         {m && (
           <>
             <DialogDescription className="sr-only">{m.title} detayları</DialogDescription>
 
-            <div className="relative aspect-video w-full bg-neutral-900">
+            <div className={cn("relative w-full shrink-0 bg-neutral-900", m.media_type === "tv" ? "aspect-video md:aspect-21/9" : "aspect-video")}>
               {m.backdrop_path && (
                 <Image src={img(m.backdrop_path, "w1280")!} alt="" fill sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
               )}
@@ -86,7 +86,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
               </div>
             </div>
 
-            <div className="space-y-4 p-4 md:space-y-5 md:p-8 md:pt-4">
+            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 md:gap-5 md:p-8 md:pt-4">
               <div className="flex items-center gap-2">
                 <Button onClick={() => onPlay(m)} className="h-10 rounded-full bg-white px-6 text-black hover:bg-white/80">
                   <Play className="fill-current" /> {lib.getHistory(m) ? "Devam Et" : "Oynat"}
