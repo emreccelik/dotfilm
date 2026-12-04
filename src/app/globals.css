@@ -165,3 +165,8 @@
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #777777;
 }
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

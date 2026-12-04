@@ -4,8 +4,17 @@ import type { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
 import { LibraryProvider } from "@/components/library-provider";
 import { MediaProvider } from "@/components/media-provider";
+import { useEffect } from "react";
 
 export default function Providers({ children }: { children: ReactNode }) {
+    useEffect(() => {
+    const block = (e: DragEvent) => {
+      if ((e.target as HTMLElement | null)?.tagName === "IMG") e.preventDefault();
+    };
+    document.addEventListener("dragstart", block);
+    return () => document.removeEventListener("dragstart", block);
+  }, []);
+  
   return (
     <LibraryProvider>
       <MediaProvider>
