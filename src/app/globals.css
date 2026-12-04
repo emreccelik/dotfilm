@@ -137,3 +137,29 @@
     display: none;
   }
 }
+
+
+/* Özel koyu tema scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #525252 #171717;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #171717;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #454545;
+  border-radius: 10px;
+  border: 1px solid #171717;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #777777;
+}
