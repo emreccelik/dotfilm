@@ -28,8 +28,8 @@ function Circle({ active, label, onClick, children }: { active: boolean; label: 
       title={label}
       onClick={onClick}
       className={cn(
-        "size-10 rounded-full border-white/30 bg-black/40 text-white hover:bg-white/10 hover:text-white",
-        active && "border-white bg-white/20 text-white hover:bg-white/30 hover:text-white",
+        "size-10 rounded-full border-white/30 bg-black/40 text-white hover:bg-white/10 hover:text-white dark:bg-black/40 dark:hover:bg-white/10",
+active && "border-white bg-white/20 text-white hover:bg-white/30 hover:text-white dark:bg-white/20 dark:hover:bg-white/30",
       )}
     >
       {children}
@@ -60,7 +60,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
 
   return (
     <Dialog open={!!media} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="flex h-[90dvh] max-h-225px flex-col gap-0 overflow-hidden border-white/10 bg-neutral-950 p-0 sm:max-w-3xl">
+      <DialogContent className="flex h-fit max-h-dvh flex-col gap-0 overflow-hidden border-white/10 bg-neutral-950 p-0 sm:max-w-3xl">
         {m && (
           <>
             <DialogDescription className="sr-only">{m.title} detayları</DialogDescription>
@@ -86,7 +86,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
               </div>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden p-4 md:gap-5 md:p-8 md:pt-4">
+            <div className={cn("flex min-h-0 flex-col gap-4 overflow-y-auto p-4 md:gap-5 md:p-8 md:pt-4", m.media_type === "tv" ? "flex-1" : "flex-none md:pb-6")}>
               <div className="flex items-center gap-2">
                 <Button onClick={() => onPlay(m)} className="h-10 rounded-full bg-white px-6 text-black hover:bg-white/80">
                   <Play className="fill-current" /> {lib.getHistory(m) ? "Devam Et" : "Oynat"}

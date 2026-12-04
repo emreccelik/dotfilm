@@ -21,7 +21,7 @@ export default function Hero({ items }: { items: Media[] }) {
 
   const go = (d: number) => setI((i + d + items.length) % items.length);
   const saved = lib.has("watchlist", m);
-  const circle = "size-11 rounded-full border-white/40 bg-black/40 text-white backdrop-blur hover:bg-white/15 hover:text-white";
+  const circle = "size-11 rounded-full border-white/40 bg-black/40 text-white backdrop-blur hover:bg-white/15 hover:text-white dark:bg-black/40 dark:hover:bg-white/15";
 
   return (
     <section className="relative h-dvh min-h-120 w-full overflow-hidden bg-black">
@@ -68,7 +68,7 @@ export default function Hero({ items }: { items: Media[] }) {
             <Play className="fill-current" /> Play
           </Button>
           <Button size="icon" variant="outline" aria-label="İzleme listesine ekle" onClick={() => lib.toggle("watchlist", m)} className={cn(circle, saved && "border-white bg-white text-black hover:bg-white/80 hover:text-black")}>
-            <Bookmark className={cn("size-5", saved && "border-white bg-white/25 hover:bg-white/35")} />
+            <Bookmark className={cn("size-5", saved && "border-white bg-white/25 dark:bg-white/25 hover:bg-white/35 dark:hover:bg-white/35")} />
           </Button>
           <Button size="icon" variant="outline" aria-label="Detaylar" onClick={() => openInfo(m)} className={circle}>
             <Info className="size-5" />
