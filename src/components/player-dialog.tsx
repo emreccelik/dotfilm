@@ -46,7 +46,7 @@ export default function PlayerDialog({ media, onClose }: { media: Media | null; 
           />
         ) : (
           <div className="flex size-full items-center justify-center p-6 text-center text-neutral-400">
-            Oynatıcı adresi tanımlı değil. .env.local içindeki NEXT_PUBLIC_PLAYER_* alanlarını doldur.
+            eklenmedi.
           </div>
         )}
       </DialogContent>
