@@ -11,6 +11,7 @@ import { genreNames } from "@/lib/genres";
 import { img } from "@/lib/image";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/types/media";
+import CircleButton from "@/components/circle-button";
 
 export default function Hero({ items }: { items: Media[] }) {
   const [i, setI] = useState(0);
@@ -67,12 +68,12 @@ export default function Hero({ items }: { items: Media[] }) {
           <Button onClick={() => openPlayer(m)} className="h-11 rounded-full bg-white px-7 text-black hover:bg-white/80">
             <Play className="fill-current" /> Play
           </Button>
-          <Button size="icon" variant="outline" aria-label="İzleme listesine ekle" onClick={() => lib.toggle("watchlist", m)} className={cn(circle, saved && "border-white bg-white text-black hover:bg-white/80 hover:text-black")}>
-            <Bookmark className={cn("size-5", saved && "border-white bg-white/25 dark:bg-white/25 hover:bg-white/35 dark:hover:bg-white/35")} />
-          </Button>
-          <Button size="icon" variant="outline" aria-label="Detaylar" onClick={() => openInfo(m)} className={circle}>
-            <Info className="size-5" />
-          </Button>
+          <CircleButton label="İzleme listesine ekle" active={saved} onClick={() => lib.toggle("watchlist", m)} className="size-11">
+  <Bookmark className={cn("size-5", saved && "fill-white")} />
+</CircleButton>
+<CircleButton label="Detaylar" onClick={() => openInfo(m)} className="size-11">
+  <Info className="size-5" />
+</CircleButton>
         </div>
       </motion.div>
 

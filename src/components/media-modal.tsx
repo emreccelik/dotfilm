@@ -11,30 +11,13 @@ import { useLibrary } from "@/components/library-provider";
 import { img } from "@/lib/image";
 import { cn } from "@/lib/utils";
 import type { ListType, Media, PlayOpts } from "@/types/media";
+import { MOVIE_GENRES, TV_GENRES } from "@/lib/genres";
+import CircleButton from "@/components/circle-button";
 
 interface Props {
   media: Media | null;
   onClose: () => void;
   onPlay: (m: Media, opts?: PlayOpts) => void;
-}
-
-function Circle({ active, label, onClick, children }: { active: boolean; label: string; onClick: () => void; children: ReactNode }) {
-  return (
-    <Button
-      type="button"
-      size="icon"
-      variant="outline"
-      aria-label={label}
-      title={label}
-      onClick={onClick}
-      className={cn(
-        "size-10 rounded-full border-white/30 bg-black/40 text-white hover:bg-white/10 hover:text-white dark:bg-black/40 dark:hover:bg-white/10",
-active && "border-white bg-white/20 text-white hover:bg-white/30 hover:text-white dark:bg-white/20 dark:hover:bg-white/30",
-      )}
-    >
-      {children}
-    </Button>
-  );
 }
 
 export default function MediaModal({ media, onClose, onPlay }: Props) {
@@ -57,6 +40,9 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
 
   const m = detail ?? media;
   const on = (list: ListType) => (m ? lib.has(list, m) : false);
+    const genres = m
+    ? (m.genres ?? m.genre_ids.map((id) => ({ id, name: MOVIE_GENRES[id] ?? TV_GENRES[id] })).filter((g) => g.name))
+    : [];
 
   return (
     <Dialog open={!!media} onOpenChange={(o) => !o && onClose()}>
@@ -91,20 +77,20 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
                 <Button onClick={() => onPlay(m)} className="h-10 rounded-full bg-white px-6 text-black hover:bg-white/80">
                   <Play className="fill-current" /> {lib.getHistory(m) ? "Devam Et" : "Oynat"}
                 </Button>
-                <Circle label="İzleme listesi" active={on("watchlist")} onClick={() => lib.toggle("watchlist", m)}>
+                <CircleButton label="İzleme listesi" active={on("watchlist")} onClick={() => lib.toggle("watchlist", m)}>
                   <Bookmark className={cn("size-4", on("watchlist") && "fill-current")} />
-                </Circle>
-                <Circle label="Favori" active={on("favorite")} onClick={() => lib.toggle("favorite", m)}>
+                </CircleButton>
+                <CircleButton label="Favori" active={on("favorite")} onClick={() => lib.toggle("favorite", m)}>
                   <Heart className={cn("size-4", on("favorite") && "fill-current")} />
-                </Circle>
-                <Circle label="İzledim" active={on("watched")} onClick={() => lib.toggle("watched", m)}>
+                </CircleButton>
+                <CircleButton label="İzledim" active={on("watched")} onClick={() => lib.toggle("watched", m)}>
                   <Eye className={cn("size-4", on("watched") && "stroke-3")} />
-                </Circle>
+                </CircleButton>
               </div>
 
-              {!!m.genres?.length && (
+                            {genres.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
-                  {m.genres.map((g) => (
+                  {genres.map((g) => (
                     <Button
                       key={g.id}
                       size="sm"
@@ -119,7 +105,9 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
                     </Button>
                   ))}
                 </div>
-              )}
+              ) : !detail ? (
+                <div className="h-8" />
+              ) : null}
 
               <p className="text-sm leading-relaxed text-neutral-400 md:text-base">
                 {m.overview || "Bu yapım için henüz bir özet yok."}
