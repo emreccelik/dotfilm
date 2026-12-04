@@ -72,7 +72,7 @@ export default function EpisodeList({ tvId, onPlay }: Props) {
         )}
       </div>
 
-      <div className="space-y-3">
+      <div key={season ?? 0} className="max-h-80 space-y-3 overflow-y-auto overscroll-contain pr-1 md:max-h-96">
         {loading
           ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24 w-full rounded-xl bg-neutral-900 md:h-28" />)
           : episodes.map((e) => {
