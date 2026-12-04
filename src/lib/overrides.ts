@@ -20,6 +20,11 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
     backdrop: "https://image.tmdb.org/t/p/original/bulFtfy3oBQtCnAMSi7g6DSSds3.jpg",
   }, //odyssey
 
+  "movie:1170608":{
+    poster: "https://image.tmdb.org/t/p/original/daC6xID4gz0tupG8BW79Peb6W1T.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/3IK4GZbqdvpiEYQTJ4YMIcewIUw.jpg",
+  }, //mentalist
+
 
 
 
