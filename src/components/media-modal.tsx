@@ -6,15 +6,16 @@ import { useRouter } from "next/navigation";
 import { Bookmark, Eye, Heart, Play, Star } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import EpisodeList from "@/components/episode-list";
 import { useLibrary } from "@/components/library-provider";
 import { img } from "@/lib/image";
 import { cn } from "@/lib/utils";
-import type { ListType, Media } from "@/types/media";
+import type { ListType, Media, PlayOpts } from "@/types/media";
 
 interface Props {
   media: Media | null;
   onClose: () => void;
-  onPlay: (m: Media) => void;
+  onPlay: (m: Media, opts?: PlayOpts) => void;
 }
 
 function Circle({ active, label, onClick, children }: { active: boolean; label: string; onClick: () => void; children: ReactNode }) {
@@ -88,7 +89,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
             <div className="space-y-4 p-4 md:space-y-5 md:p-8 md:pt-4">
               <div className="flex items-center gap-2">
                 <Button onClick={() => onPlay(m)} className="h-10 rounded-full bg-white px-6 text-black hover:bg-white/80">
-                  <Play className="fill-current" /> Oynat
+                  <Play className="fill-current" /> {lib.getHistory(m) ? "Devam Et" : "Oynat"}
                 </Button>
                 <Circle label="İzleme listesi" active={on("watchlist")} onClick={() => lib.toggle("watchlist", m)}>
                   <Bookmark className={cn("size-4", on("watchlist") && "fill-current")} />
@@ -123,6 +124,14 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
               <p className="text-sm leading-relaxed text-neutral-400 md:text-base">
                 {m.overview || "Bu yapım için henüz bir özet yok."}
               </p>
+
+              {m.media_type === "tv" && (
+                <EpisodeList
+                  key={m.id}
+                  tvId={m.id}
+                  onPlay={(season, episode, episodeTitle) => onPlay(m, { season, episode, episodeTitle })}
+                />
+              )}
             </div>
           </>
         )}

@@ -4,13 +4,14 @@ import { supabase } from "@/lib/supabase";
 
 const LISTS = ["watchlist", "favorite", "watched", "history"];
 const TYPES = ["movie", "tv"];
+const int = (v: unknown) => (v === null || v === undefined || v === "" ? null : Math.round(Number(v)));
 
 export async function GET() {
   const { userId } = await auth();
   if (!userId) return NextResponse.json([]);
   const { data, error } = await supabase
     .from("library_items")
-    .select("tmdb_id, media_type, list_type, title, poster_path, created_at")
+    .select("tmdb_id, media_type, list_type, title, poster_path, backdrop_path, season, episode, episode_title, progress, duration, created_at")
     .eq("user_id", userId)
     .order("created_at", { ascending: false });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
@@ -19,10 +20,10 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const { userId } = await auth();
-  if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  if (!userId) return NextResponse.json({ error: "Giriş yapılmamış" }, { status: 401 });
   const b = await req.json();
   if (!LISTS.includes(b.list_type) || !TYPES.includes(b.media_type) || !b.tmdb_id) {
-    return NextResponse.json({ error: "bad request" }, { status: 400 });
+    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
   }
   const { error } = await supabase.from("library_items").upsert(
     {
@@ -31,7 +32,13 @@ export async function POST(req: Request) {
       media_type: b.media_type,
       list_type: b.list_type,
       title: b.title,
-      poster_path: b.poster_path,
+      poster_path: b.poster_path ?? null,
+      backdrop_path: b.backdrop_path ?? null,
+      season: int(b.season),
+      episode: int(b.episode),
+      episode_title: b.episode_title ?? null,
+      progress: int(b.progress),
+      duration: int(b.duration),
       created_at: new Date().toISOString(),
     },
     { onConflict: "user_id,tmdb_id,media_type,list_type" },
@@ -42,7 +49,7 @@ export async function POST(req: Request) {
 
 export async function DELETE(req: Request) {
   const { userId } = await auth();
-  if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  if (!userId) return NextResponse.json({ error: "Giriş yapılmamış" }, { status: 401 });
   const sp = new URL(req.url).searchParams;
   const { error } = await supabase
     .from("library_items")

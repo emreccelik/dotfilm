@@ -3,14 +3,16 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { useClerk, useUser } from "@clerk/nextjs";
-import { Bookmark, Eye, Heart, X } from "lucide-react";
+import { Bookmark, Eye, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import ContinueCard from "@/components/continue-card";
 import { useLibrary } from "@/components/library-provider";
 import PosterCard from "@/components/poster-card";
+import { toMedia } from "@/lib/library-utils";
 import { cn } from "@/lib/utils";
-import type { LibraryItem, ListType, Media } from "@/types/media";
+import type { ListType } from "@/types/media";
 
 const TABS: { key: ListType; label: string; desc: string }[] = [
   { key: "watchlist", label: "İzleme Listesi", desc: "İzlemeyi planladığın film ve diziler" },
@@ -18,19 +20,13 @@ const TABS: { key: ListType; label: string; desc: string }[] = [
   { key: "history", label: "Geçmiş", desc: "Son oynattığın film ve diziler" },
   { key: "watched", label: "İzlenenler", desc: "İzlediğin film ve diziler" },
 ];
-const ICONS = { watchlist: Bookmark, favorite: Heart, watched: Eye, history: X } as const;
+const ICONS = { watchlist: Bookmark, favorite: Heart, watched: Eye } as const;
 
-const toMedia = (i: LibraryItem): Media => ({
-  id: i.tmdb_id,
-  media_type: i.media_type,
-  title: i.title,
-  poster_path: i.poster_path,
-  backdrop_path: null,
-  overview: "",
-  vote_average: 0,
-  year: "",
-  genre_ids: [],
-});
+const KIND_OPTIONS = [
+  { value: "all", label: "Tümü" },
+  { value: "movie", label: "Filmler" },
+  { value: "tv", label: "Diziler" },
+];
 
 export default function LibraryView() {
   const { isLoaded, isSignedIn, user } = useUser();
@@ -57,7 +53,6 @@ export default function LibraryView() {
   }
 
   const current = TABS.find((t) => t.key === tab)!;
-  const Icon = ICONS[tab];
   const shown = lib.items.filter((i) => i.list_type === tab && (kind === "all" || i.media_type === kind));
 
   return (
@@ -96,46 +91,49 @@ export default function LibraryView() {
           <h2 className="text-xl font-semibold text-white md:text-2xl">{current.label}</h2>
           <p className="text-sm text-neutral-400">({current.desc})</p>
         </div>
-        <Select
-  value={kind}
-  onValueChange={(v) => v && setKind(v)}
-  items={[
-    { value: "all", label: "Tümü" },
-    { value: "movie", label: "Filmler" },
-    { value: "tv", label: "Diziler" },
-  ]}
->
+        <Select value={kind} onValueChange={(v) => v && setKind(v)} items={KIND_OPTIONS}>
           <SelectTrigger className="w-32 border-white/10 bg-neutral-900 text-white md:w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tümü</SelectItem>
-            <SelectItem value="movie">Filmler</SelectItem>
-            <SelectItem value="tv">Diziler</SelectItem>
+            {KIND_OPTIONS.map((o) => (
+              <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>
 
-      <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 md:gap-4 lg:grid-cols-8">
-        {lib.loading
-          ? Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-2/3 w-full rounded-lg bg-neutral-900" />)
-          : shown.map((i) => {
-              const m = toMedia(i);
-              return (
-                <PosterCard key={`${i.media_type}-${i.tmdb_id}`} media={m}>
-                  <Button
-                    size="icon"
-                    variant="outline"
-                    aria-label="Listeden kaldır"
-                    onClick={() => lib.toggle(tab, m)}
-                    className="absolute right-2 top-2 size-8 rounded-full border-white/30 bg-black/60 text-white backdrop-blur hover:bg-white hover:text-black"
-                  >
-                    <Icon className={cn("size-4", tab !== "history" && "fill-current")} />
-                  </Button>
-                </PosterCard>
-              );
-            })}
-      </div>
+      {tab === "history" ? (
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {lib.loading
+            ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="aspect-video w-full rounded-lg bg-neutral-900" />)
+            : shown.map((i) => (
+                <ContinueCard key={`${i.media_type}-${i.tmdb_id}`} item={i} onRemove={() => lib.toggle("history", toMedia(i))} />
+              ))}
+        </div>
+      ) : (
+        <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 md:gap-4 lg:grid-cols-8">
+          {lib.loading
+            ? Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="aspect-2/3 w-full rounded-lg bg-neutral-900" />)
+            : shown.map((i) => {
+                const m = toMedia(i);
+                const Icon = ICONS[tab as keyof typeof ICONS];
+                return (
+                  <PosterCard key={`${i.media_type}-${i.tmdb_id}`} media={m}>
+                    <Button
+                      size="icon"
+                      variant="outline"
+                      aria-label="Listeden kaldır"
+                      onClick={() => lib.toggle(tab, m)}
+                      className="absolute right-2 top-2 size-8 rounded-full border-white/30 bg-black/60 text-white backdrop-blur hover:bg-white hover:text-black"
+                    >
+                      <Icon className="size-4 fill-current" />
+                    </Button>
+                  </PosterCard>
+                );
+              })}
+        </div>
+      )}
 
       {!lib.loading && shown.length === 0 && <p className="py-16 text-center text-neutral-500">Burada henüz bir şey yok.</p>}
     </div>

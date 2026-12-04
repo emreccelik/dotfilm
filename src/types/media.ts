@@ -30,4 +30,24 @@ export interface LibraryItem {
   title: string;
   poster_path: string | null;
   created_at: string;
+  backdrop_path?: string | null;
+  season?: number | null;
+  episode?: number | null;
+  episode_title?: string | null;
+  progress?: number | null; // saniye
+  duration?: number | null; // saniye
+}
+
+export interface PlayOpts {
+  season?: number;
+  episode?: number;
+  episodeTitle?: string;
+}
+
+export interface PlayerState {
+  media: Media;
+  season?: number;
+  episode?: number;
+  episodeTitle?: string;
+  start: number;
 }

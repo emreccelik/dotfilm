@@ -1,44 +1,93 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { epCode } from "@/lib/library-utils";
 import { playerUrl } from "@/lib/player";
-import type { Media } from "@/types/media";
+import type { PlayerState } from "@/types/media";
 
-export default function PlayerDialog({ media, onClose }: { media: Media | null; onClose: () => void }) {
-  const [season, setSeason] = useState(1);
-  const [episode, setEpisode] = useState(1);
-  const id = media?.id;
+type Obj = Record<string, unknown>;
+
+// Oynatıcının postMessage ile yolladığı süre bilgisini okur: { currentTime, duration } (veya data içinde)
+function pick(o: Obj) {
+  const t = Number(o.currentTime ?? o.time ?? o.timestamp);
+  const d = Number(o.duration ?? o.total);
+  return t > 0 && d > 0 ? { t, d } : null;
+}
+function extract(raw: unknown) {
+  let v = raw;
+  if (typeof v === "string") {
+    try {
+      v = JSON.parse(v);
+    } catch {
+      return null;
+    }
+  }
+  if (!v || typeof v !== "object") return null;
+  const o = v as Obj;
+  return pick(o) ?? (o.data && typeof o.data === "object" ? pick(o.data as Obj) : null);
+}
+
+interface Props {
+  player: PlayerState | null;
+  onClose: () => void;
+  onProgress: (progress: number, duration: number) => void;
+}
+
+export default function PlayerDialog({ player, onClose, onProgress }: Props) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const last = useRef({ t: 0, d: 0, saved: 0 });
+  const cb = useRef(onProgress);
 
   useEffect(() => {
-    setSeason(1);
-    setEpisode(1);
-  }, [id]);
+    cb.current = onProgress;
+  });
 
-  const src = media ? playerUrl(media.media_type, media.id, season, episode) : null;
-  const num = (v: string) => Math.max(1, Number(v) || 1);
+  useEffect(() => {
+    if (!player) return;
+    const state = last.current;
+    state.t = 0;
+    state.d = 0;
+    state.saved = 0;
+
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow) return;
+      const p = extract(e.data);
+      if (!p) return;
+      state.t = p.t;
+      state.d = p.d;
+      if (Date.now() - state.saved > 15000) {
+        state.saved = Date.now();
+        cb.current(Math.floor(p.t), Math.floor(p.d));
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      if (state.d > 0) cb.current(Math.floor(state.t), Math.floor(state.d));
+    };
+  }, [player]);
+
+  const src = player
+    ? playerUrl(player.media.media_type, player.media.id, player.season, player.episode, player.start)
+    : null;
+  const title = player
+    ? player.season
+      ? `${player.media.title} · ${epCode(player.season, player.episode ?? 1)}`
+      : player.media.title
+    : "Oynatıcı";
 
   return (
-    <Dialog open={!!media} onOpenChange={(o) => !o && onClose()}>
+    <Dialog open={!!player} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="h-dvh w-screen max-w-none gap-0 rounded-none border-0 bg-black p-0 sm:max-w-none">
-        <DialogTitle className="sr-only">{media?.title ?? "Oynatıcı"}</DialogTitle>
+        <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">Tam ekran video oynatıcı</DialogDescription>
-
-        {media?.media_type === "tv" && (
-          <div className="absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full bg-black/70 px-3 py-1 text-xs text-white backdrop-blur">
-            Sezon
-            <Input type="number" min={1} value={season} onChange={(e) => setSeason(num(e.target.value))} className="h-7 w-14 border-white/20 px-2" />
-            Bölüm
-            <Input type="number" min={1} value={episode} onChange={(e) => setEpisode(num(e.target.value))} className="h-7 w-14 border-white/20 px-2" />
-          </div>
-        )}
-
         {src ? (
           <iframe
             key={src}
+            ref={frame}
             src={src}
-            title={media?.title}
+            title={title}
             allowFullScreen
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             referrerPolicy="origin"
@@ -46,7 +95,7 @@ export default function PlayerDialog({ media, onClose }: { media: Media | null; 
           />
         ) : (
           <div className="flex size-full items-center justify-center p-6 text-center text-neutral-400">
-            eklenmedi.
+            Oynatıcı adresi tanımlı değil. .env.local içindeki NEXT_PUBLIC_PLAYER_* alanlarını doldur.
           </div>
         )}
       </DialogContent>
