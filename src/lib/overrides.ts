@@ -49,6 +49,10 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
     poster: "https://image.tmdb.org/t/p/original/x2ZtAKJ8AprBmILA9hO7V1RODpE.jpg",
     backdrop:"https://image.tmdb.org/t/p/original/tXe3XBDkdCiNfSdyI7zZ0fz8lAC.jpg",
   }, //the-batman
+  "movie:872585": {
+    poster: "https://image.tmdb.org/t/p/original/q2uyutja5fBQJ595oEAfticrcfU.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/eboHBoZEvMlSZ0v1CgGYAXdjDWv.jpg",
+  }, //oppenheimer
 
 
 
