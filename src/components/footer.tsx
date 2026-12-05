@@ -11,7 +11,6 @@ export default function Footer() {
           <span className="hidden lg:inline">Bu ürün TMDB API'sini kullanır, TMDB tarafından onaylanmamıştır.</span>
         </div>
         <nav className="flex gap-4">
-          <Link href="/yardim" className="transition-colors hover:text-white">Yardım</Link>
           <Link href="/iletisim" className="transition-colors hover:text-white">İletişim</Link>
         </nav>
       </div>
