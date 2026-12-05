@@ -49,6 +49,10 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
     backdrop:"https://image.tmdb.org/t/p/original/diYLhJBj36XzKhESucPWPp3JrLW.jpg",
   }, //prison break
 
+  "tv:68421": {
+    poster: "https://image.tmdb.org/t/p/original/4y7tk9MlXCetbsYHumoan6XQPtl.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/rXiVoX5oYVlA2m1zPu64YhaWuTM.jpg",
+  }, //altered carbon
 
 
 
