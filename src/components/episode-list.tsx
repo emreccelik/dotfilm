@@ -54,7 +54,7 @@ export default function EpisodeList({ tvId, onPlay }: Props) {
   const options = seasons.map((s) => ({ value: String(s.number), label: `Sezon ${s.number}` }));
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4">
+    <div className="space-y-4">
       <hr className="border-white/10" />
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-lg font-semibold text-white md:text-xl">Bölümler</h3>
@@ -72,10 +72,7 @@ export default function EpisodeList({ tvId, onPlay }: Props) {
         )}
       </div>
 
-      <div
-  key={season ?? 0}
-  className="custom-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-2"
->
+      <div key={season ?? 0} className="space-y-3">
         {loading
           ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24 w-full rounded-xl bg-neutral-900 md:h-28" />)
           : episodes.map((e) => {

@@ -30,6 +30,12 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
     backdrop:"https://image.tmdb.org/t/p/original/tTx9LSJ6qRhs37UBWWongBrqeqP.jpg",
   }, //clayface
 
+  "movie:1765072": {
+    poster: "https://image.tmdb.org/t/p/original/lH4b3MeXGbIKBoi1RyQmfsExjb0.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/fiREWUapyBJ3QTf2B2VAicRBS4r.jpg",
+  }, //you can see everything
+
+
 
 
 
