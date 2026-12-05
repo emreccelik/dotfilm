@@ -177,7 +177,7 @@ export default function ExploreView({ initialType, initialGenre, initialQuery }:
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [fetchPage, hasMore, items.length]);
+    }, [fetchPage, hasMore, items.length, loading]);
 
   const genreOpts = [
     { value: "all", label: "Tümü" },

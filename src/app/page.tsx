@@ -4,6 +4,7 @@ import Faq from "@/components/faq";
 import { list } from "@/lib/tmdb";
 import type { Media } from "@/types/media";
 import ContinueWatching from "@/components/continue-watching";
+import { onlyUsable } from "@/lib/usable";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,11 @@ function shuffle<T>(arr: T[]) {
   return a;
 }
 
-const safe = (p: Promise<Media[]>) => p.catch(() => [] as Media[]);
+const safe = (p: Promise<Media[]>) =>
+  p.then(onlyUsable).catch((e) => {
+    console.error(e);
+    return [] as Media[];
+  });
 
 export default async function HomePage() {
   const since = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);

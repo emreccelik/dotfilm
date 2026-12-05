@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { normalize, tmdb, type Raw } from "@/lib/tmdb";
+import { hasBasics } from "@/lib/usable";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -16,6 +17,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         seen.add(k);
         return true;
       })
+      .filter(hasBasics)
       .slice(0, 40);
     return NextResponse.json({ credits });
   } catch {

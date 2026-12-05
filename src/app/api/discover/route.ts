@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { normalize, tmdb, type Raw } from "@/lib/tmdb";
 import type { MediaType } from "@/types/media";
+import { onlyUsable } from "@/lib/usable";
 
 interface RawPerson {
   id: number;
@@ -52,7 +53,7 @@ export async function GET(req: NextRequest) {
       const results = d.results
         .map((r) => normalize(r, t))
         .filter((m) => m.vote_average >= rating && (!genre || m.genre_ids.includes(Number(genre))));
-      return NextResponse.json({ results, total_pages: d.total_pages });
+      return NextResponse.json({ results: await onlyUsable(results), total_pages: d.total_pages });
     }
 
     const dateField = t === "movie" ? "primary_release_date" : "first_air_date";
@@ -68,7 +69,7 @@ export async function GET(req: NextRequest) {
       [`${dateField}.lte`]: today,
     });
     return NextResponse.json({
-      results: d.results.map((r) => normalize(r, t)), 
+      results: await onlyUsable(d.results.map((r) => normalize(r, t))), 
       total_pages: d.total_pages,
     });
   } catch {
