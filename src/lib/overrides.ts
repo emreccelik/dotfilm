@@ -35,6 +35,21 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
     backdrop:"https://image.tmdb.org/t/p/original/fiREWUapyBJ3QTf2B2VAicRBS4r.jpg",
   }, //you can see everything
 
+    "movie:1300968": {
+    poster: "https://image.tmdb.org/t/p/original/tJx5NV540HGFfBUj7wLOG8q65xQ.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/3c1S61NmmhlMJJuleIj6soVupM.jpg",
+  }, //Açlık Oyunları: Hasatta Gündoğumu
+
+  "movie:1339713": {
+    poster: "https://image.tmdb.org/t/p/original/fbPozLXz1zVTgEta1KosOHFALYU.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/r013C8Me2bZ0pUi0OWJRh0h7MzT.jpg",
+  }, //obsession
+
+  "movie:414906": {
+    poster: "https://image.tmdb.org/t/p/original/x2ZtAKJ8AprBmILA9hO7V1RODpE.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/tXe3XBDkdCiNfSdyI7zZ0fz8lAC.jpg",
+  }, //the-batman
+
 
 
 
