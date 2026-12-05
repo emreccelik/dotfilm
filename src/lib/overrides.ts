@@ -41,7 +41,12 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
     "tv:2288": {
     poster: "https://image.tmdb.org/t/p/original/pIrvhaXxAshbFUKtbK4M5se5EOJ.jpg",
     backdrop:"https://image.tmdb.org/t/p/original/diYLhJBj36XzKhESucPWPp3JrLW.jpg",
-  } //prison break
+  }, //prison break
+
+      "tv:1400940": {
+    poster: "https://image.tmdb.org/t/p/original/d78dzuRLeG5mloTR9IJRnqlIc4d.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/tTx9LSJ6qRhs37UBWWongBrqeqP.jpg",
+  }, //clayface
 
 
 
