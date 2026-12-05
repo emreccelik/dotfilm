@@ -6,8 +6,8 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
   // },
   // "tv:1399": { backdrop: "https://image.tmdb.org/t/p/original/ornek.jpg" },
   "movie:969681":{
-    poster: "https://image.tmdb.org/t/p/original/kYySrq73W9qzldhIebOGQImd4.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/w9zQKE8gksbgcO1T3kmHF8zF5v0.jpg",
+    poster: "https://image.tmdb.org/t/p/original/3uczGlwuNiCp44OuOjMdgnXYBcP.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/o2Zkh90lpNR3OEcM4n09mJCRIy8.jpg",
   }, //brand new day
 
   "movie:1003596":{
