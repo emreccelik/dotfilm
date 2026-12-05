@@ -23,7 +23,7 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
   "movie:1170608":{
     poster: "https://image.tmdb.org/t/p/original/daC6xID4gz0tupG8BW79Peb6W1T.jpg",
     backdrop: "https://image.tmdb.org/t/p/original/3IK4GZbqdvpiEYQTJ4YMIcewIUw.jpg",
-  }, //mentalist
+  }, //dune
 
 
 
@@ -36,8 +36,12 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
    "tv:60059": {
     poster: "https://image.tmdb.org/t/p/original/uJN7C6mkRpMQOhkCtaXvskP8UZn.jpg",
     backdrop:"https://image.tmdb.org/t/p/original/AlqSvfI6bmxh31iaJTgjNSemF3D.jpg",
-  } //bcs
+  }, //bcs
 
+    "tv:2288": {
+    poster: "https://image.tmdb.org/t/p/original/pIrvhaXxAshbFUKtbK4M5se5EOJ.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/diYLhJBj36XzKhESucPWPp3JrLW.jpg",
+  } //prison break
 
 
 

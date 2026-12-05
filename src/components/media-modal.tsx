@@ -51,11 +51,14 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
           <>
             <DialogDescription className="sr-only">{m.title} detayları</DialogDescription>
 
-            <div className={cn("relative w-full shrink-0 bg-neutral-900", m.media_type === "tv" ? "aspect-video md:aspect-21/9" : "aspect-video")}>
+            <div className={cn(
+  "relative isolate w-full shrink-0 bg-neutral-900",
+  m.media_type === "tv" ? "aspect-video md:aspect-[2/1]" : "aspect-video"
+)}>
               {m.backdrop_path && (
                 <Image src={img(m.backdrop_path, "w1280")!} alt="" fill sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
               )}
-              <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/40 to-transparent" />
+              <div className="absolute inset-x-0 top-0 -bottom-16 z-0 bg-gradient-to-b from-transparent via-neutral-950/30 via-60% to-neutral-950" />
               <div className="absolute inset-0 bg-linear-to-r from-neutral-950/60 to-transparent" />
               <div className="absolute inset-x-4 bottom-3 space-y-1 md:inset-x-8 md:bottom-5">
                 <DialogTitle className="text-2xl font-bold text-white drop-shadow-lg md:text-4xl">{m.title}</DialogTitle>
@@ -72,7 +75,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
               </div>
             </div>
 
-            <div className={cn("flex min-h-0 flex-col gap-4 overflow-y-auto p-4 md:gap-5 md:p-8 md:pt-4", m.media_type === "tv" ? "flex-1" : "flex-none md:pb-6")}>
+            <div className={cn("relative z-10 flex min-h-0 flex-col gap-4 overflow-y-auto p-4 md:gap-5 md:p-8 md:pt-4", m.media_type === "tv" ? "flex-1" : "flex-none md:pb-6")}>
               <div className="flex items-center gap-2">
                 <Button onClick={() => onPlay(m)} className="h-10 rounded-full bg-white px-6 text-black hover:bg-white/80">
                   <Play className="fill-current" /> {lib.getHistory(m) ? "Devam Et" : "Oynat"}
