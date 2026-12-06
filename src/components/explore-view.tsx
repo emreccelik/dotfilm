@@ -32,6 +32,7 @@ const SORTS = [
   { value: "vote_average.desc", label: "En iyi puan" },
   { value: "date.desc", label: "En yeniler" },
   { value: "date.asc", label: "En eskiler" },
+    { value: "airing.desc", label: "Yeni bölümü çıkanlar" },
 ];
 const YEARS = [
   { value: "all", label: "Tümü" },
@@ -221,13 +222,19 @@ export default function ExploreView({ initialType, initialGenre, initialQuery, i
               options={KINDS}
               onChange={(v) => {
                 setKind(v as Kind);
+                if (v !== "tv" && sort === "airing.desc") setSort("popularity.desc");
                 setGenre("all");
               }}
             />
           </Field>
         )}
         <Field label="Sıralama">
-          <Pick value={sort} onChange={setSort} options={SORTS} disabled={isPerson} />
+          <Pick
+  value={sort}
+  onChange={setSort}
+  options={kind === "tv" ? SORTS : SORTS.filter((s) => s.value !== "airing.desc")}
+  disabled={isPerson}
+/>
         </Field>
         <Field label="Kategori">
           <Pick value={genre} onChange={setGenre} options={genreOpts} disabled={isPerson} />

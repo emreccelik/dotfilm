@@ -56,20 +56,25 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ results: await onlyUsable(results), total_pages: d.total_pages });
     }
 
-    const dateField = t === "movie" ? "primary_release_date" : "first_air_date";
+        const dateField = t === "movie" ? "primary_release_date" : "first_air_date";
     const today = new Date().toISOString().slice(0, 10);
+    const monthAgo = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+    const airing = t === "tv" && sort === "airing.desc";
+    const sortKey = sort === "airing.desc" ? (airing ? "popularity.desc" : "date.desc") : sort;
     const d = await tmdb<Page<Raw>>(`/discover/${t}`, {
       page,
-      sort_by: sort.startsWith("date") ? `${dateField}.${sort.split(".")[1]}` : sort,
+      sort_by: sortKey.startsWith("date") ? `${dateField}.${sortKey.split(".")[1]}` : sortKey,
       with_genres: genre,
       "vote_average.gte": rating || undefined,
-      "vote_count.gte": sort.startsWith("vote") ? 300 : 20,
+      "vote_count.gte": sortKey.startsWith("vote") ? 300 : 20,
       [t === "movie" ? "primary_release_year" : "first_air_date_year"]: year,
       with_origin_country: country,
       [`${dateField}.lte`]: today,
+      "air_date.gte": airing ? monthAgo : undefined,
+      "air_date.lte": airing ? today : undefined,
     });
     return NextResponse.json({
-      results: await onlyUsable(d.results.map((r) => normalize(r, t))), 
+      results: await onlyUsable(d.results.map((r) => normalize(r, t))),
       total_pages: d.total_pages,
     });
   } catch {

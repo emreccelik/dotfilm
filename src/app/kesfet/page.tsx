@@ -1,6 +1,6 @@
 import ExploreView from "@/components/explore-view";
 
-const SORTS = ["popularity.desc", "vote_average.desc", "date.desc", "date.asc"];
+const SORTS = ["popularity.desc", "vote_average.desc", "date.desc", "date.asc", "airing.desc"];
 
 export default async function KesfetPage({
   searchParams,

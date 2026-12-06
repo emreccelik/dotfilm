@@ -9,7 +9,8 @@ async function episodesOk(id: number) {
     const s = await tmdb<{ episodes?: { overview?: string }[] }>(`/tv/${id}/season/1`);
     const eps = s.episodes ?? [];
     // Sıkı: every (hepsinde konu şart). Esnek: some (en az birinde konu yeter)
-    return eps.length > 0 && eps.every((e) => !!e.overview);
+        // Bölümlerin en az yarısında konu varsa dizi kalır (0.5 yerine 1 yazarsan eskisi gibi sıkı olur)
+    return eps.length > 0 && eps.filter((e) => !!e.overview).length / eps.length >= 0.5;
   } catch {
     return false;
   }

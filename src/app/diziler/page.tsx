@@ -31,9 +31,9 @@ export default async function DizilerPage() {
 
   return (
     <div className="space-y-8 pb-10 pt-24 md:space-y-10 md:pt-28">
-      <MediaRow title="Trend Diziler" items={trend} href="/kesfet?type=tv&sort=popularity.desc" />
+      <MediaRow title="Trend Diziler" items={trend} href="/kesfet?type=tv&sort=date.desc" />
       <MediaRow title="Popüler Diziler" items={popular} href="/kesfet?type=tv&sort=popularity.desc" />
-      <MediaRow title="Yeni Yayınlananlar" items={airing} href="/kesfet?type=tv&sort=date.desc" />
+      <MediaRow title="Yeni Yayınlananlar" items={airing} href="/kesfet?type=tv&sort=airing.desc" />
       <GenreRow type="tv" />
     </div>
   );
