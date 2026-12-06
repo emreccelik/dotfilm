@@ -1,17 +1,28 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PosterCard from "@/components/poster-card";
 import type { Media } from "@/types/media";
 
-export default function MediaRow({ title, items }: { title: string; items: Media[] }) {
+export default function MediaRow({
+  title,
+  items,
+  loading,
+  keepEmpty,
+}: {
+  title: ReactNode;
+  items: Media[];
+  loading?: boolean;
+  keepEmpty?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const scroll = (dir: number) =>
     ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" });
 
-  if (!items.length) return null;
+    if (!items.length && !keepEmpty) return null;
 
   return (
     <section className="space-y-2 px-4 md:px-12">
@@ -33,9 +44,17 @@ export default function MediaRow({ title, items }: { title: string; items: Media
         </div>
       </div>
       <div ref={ref} className="no-scrollbar flex gap-3 overflow-x-auto scroll-smooth px-1 py-3 md:gap-4">
-        {items.map((m) => (
-          <PosterCard key={`${m.media_type}-${m.id}`} media={m} className="w-32 shrink-0 sm:w-36 md:w-44" />
-        ))}
+                {loading ? (
+          Array.from({ length: 8 }, (_, i) => (
+            <Skeleton key={i} className="aspect-2/3 w-32 shrink-0 rounded-lg bg-neutral-900 sm:w-36 md:w-44" />
+          ))
+        ) : items.length === 0 ? (
+          <p className="py-10 text-sm text-neutral-500">Bu kategoride sonuç bulunamadı.</p>
+        ) : (
+          items.map((m) => (
+            <PosterCard key={`${m.media_type}-${m.id}`} media={m} className="w-32 shrink-0 sm:w-36 md:w-44" />
+          ))
+        )}
       </div>
     </section>
   );
