@@ -89,13 +89,14 @@ interface Props {
   initialGenre?: string;
   initialQuery?: string;
   lockType?: boolean;
+  initialSort?: string;
 }
 
-export default function ExploreView({ initialType, initialGenre, initialQuery, lockType }: Props) {
+export default function ExploreView({ initialType, initialGenre, initialQuery, initialSort, lockType }: Props) {
   const [kind, setKind] = useState<Kind>(initialType);
   const [q, setQ] = useState(initialQuery ?? "");
   const [dq, setDq] = useState(initialQuery ?? "");
-  const [sort, setSort] = useState("popularity.desc");
+  const [sort, setSort] = useState(initialSort ?? "popularity.desc");
   const [genre, setGenre] = useState(initialGenre ?? "all");
   const [rating, setRating] = useState(0);
   const [ratingDraft, setRatingDraft] = useState(0);

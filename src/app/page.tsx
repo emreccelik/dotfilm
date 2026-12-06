@@ -62,10 +62,10 @@ export default async function HomePage() {
       <Hero items={hero} />
       <div className="relative -mt-8 space-y-8 pb-10 md:space-y-10">
         <ContinueWatching />
-        <MediaRow title="Yeni Çıkanlar" items={fresh} />
-        <MediaRow title="Trend Filmler" items={trendMovies} />
-        <MediaRow title="Trend Diziler" items={trendTv} />
-        <MediaRow title="Popüler Seriler" items={popularTv} />
+        <MediaRow title="Yeni Çıkanlar" items={fresh} href="/kesfet?type=movie&sort=date.desc" />
+        <MediaRow title="Trend Filmler" items={trendMovies} href="/kesfet?type=movie&sort=popularity.desc" />
+        <MediaRow title="Trend Diziler" items={trendTv} href="/kesfet?type=tv&sort=popularity.desc" />
+        <MediaRow title="Popüler Seriler" items={popularTv} href="/kesfet?type=tv&sort=popularity.desc" />
         <Faq />
       </div>
     </>

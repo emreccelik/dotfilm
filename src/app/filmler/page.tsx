@@ -17,9 +17,9 @@ export default async function FilmlerPage() {
 
   return (
     <div className="space-y-8 pb-10 pt-24 md:space-y-10 md:pt-28">
-      <MediaRow title="Trend Filmler" items={trend} />
-      <MediaRow title="Popüler Filmler" items={popular} />
-      <MediaRow title="Yeni Çıkan Filmler" items={fresh} />
+      <MediaRow title="Trend Filmler" items={trend} href="/kesfet?type=movie&sort=popularity.desc" />
+      <MediaRow title="Popüler Filmler" items={popular} href="/kesfet?type=movie&sort=popularity.desc" />
+      <MediaRow title="Yeni Çıkan Filmler" items={fresh} href="/kesfet?type=movie&sort=date.desc" />
       <GenreRow type="movie" />
     </div>
   );
