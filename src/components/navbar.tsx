@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   { label: "Anasayfa", href: "/" },
-  { label: "Filmler", href: "/kesfet?type=movie" },
-  { label: "Diziler", href: "/kesfet?type=tv" },
+  { label: "Filmler", href: "/kesfet?type=movie&lock=1" },
+  { label: "Diziler", href: "/kesfet?type=tv&lock=1" },
   { label: "Keşfet", href: "/kesfet" },
   { label: "Alanım", href: "/alanim" },
 ];

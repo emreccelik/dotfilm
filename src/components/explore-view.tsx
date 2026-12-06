@@ -88,9 +88,10 @@ interface Props {
   initialType: Kind;
   initialGenre?: string;
   initialQuery?: string;
+  lockType?: boolean;
 }
 
-export default function ExploreView({ initialType, initialGenre, initialQuery }: Props) {
+export default function ExploreView({ initialType, initialGenre, initialQuery, lockType }: Props) {
   const [kind, setKind] = useState<Kind>(initialType);
   const [q, setQ] = useState(initialQuery ?? "");
   const [dq, setDq] = useState(initialQuery ?? "");
@@ -208,16 +209,22 @@ export default function ExploreView({ initialType, initialGenre, initialQuery }:
             />
           </div>
         </Field>
-        <Field label="Tür">
-          <Pick
-            value={kind}
-            options={KINDS}
-            onChange={(v) => {
-              setKind(v as Kind);
-              setGenre("all");
-            }}
-          />
-        </Field>
+                {lockType ? (
+          <p className="text-xs font-medium uppercase tracking-wide text-neutral-400">
+            Tür : <span className="text-sm normal-case text-white">{kind === "tv" ? "Dizi" : "Film"}</span>
+          </p>
+        ) : (
+          <Field label="Tür">
+            <Pick
+              value={kind}
+              options={KINDS}
+              onChange={(v) => {
+                setKind(v as Kind);
+                setGenre("all");
+              }}
+            />
+          </Field>
+        )}
         <Field label="Sıralama">
           <Pick value={sort} onChange={setSort} options={SORTS} disabled={isPerson} />
         </Field>

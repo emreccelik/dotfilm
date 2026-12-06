@@ -52,7 +52,7 @@ export default function Hero({ items }: { items: Media[] }) {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="absolute bottom-28 left-4 right-4 max-w-2xl space-y-3 md:bottom-20 md:left-12"
       >
-        <h1 className="line-clamp-2 text-4xl font-extrabold tracking-tight text-white drop-shadow-2xl md:text-6xl lg:text-7xl">
+        <h1 className="line-clamp-2 pb-2 text-4xl font-extrabold leading-tight tracking-tight text-white drop-shadow-2xl md:pb-3 md:text-6xl lg:text-7xl">
           {m.title}
         </h1>
         <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-300 md:text-sm">
