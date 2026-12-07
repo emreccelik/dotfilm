@@ -5,10 +5,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const FAQS = Array.from({ length: 5 }, () => ({
-  q: "Buraya soru gelecek",
-  a: "Buraya cevap eklenecek",
-}));
+const FAQS = [
+  { q: "dotfilm nedir?", a: "dotfilm, film ve dizileri keşfedip izleyebildiğin, kendi listelerini oluşturabildiğin bir platformdur. Yeni çıkanları, trend olanları ve türlere göre en iyileri tek yerden bulabilirsin." },
+  { q: "dotfilm ne gibi seçenekler sunar?", a: "Ana sayfada, Filmler ve Diziler sayfalarında trend ve popüler yapımlara göz atabilir, Keşfet bölümünde tür, yıl, puan ve ülkeye göre filtreleyebilirsin. Arama ile film, dizi ve oyuncu bulabilirsin. Alanım bölümünde İzleme Listesi, Favoriler, Geçmiş ve İzlenenler listelerin tutulur, kaldığın yerden devam edebilirsin. Dizilerde bölümleri sezon sezon seçip doğrudan açabilirsin. Oynatıcıda altyazı seçenekleri de bulunur." },
+  { q: "dotfilm ücretsiz midir?", a: "Evet, dotfilm ücretsizdir ve reklam içermez. Film izlemek ve listelerini kullanmak için ücretsiz bir hesap açman yeterlidir." },
+  { q: "dotfilm'de altyazılar nasıl çalışır?", a: "Dizi veya filmi açtıktan sonra altyazı kısmından istediğiniz dili seçebilirsiniz. Eğer konuşmalarla aynı aynda gelmiyorsa en çok tercih edilen kaynaklardan birkaç tanesini konuşmaları eşitleyene kadar deneyebilirsiniz." },
+  { q: "dotfilm'de bir sorunla karşılaşırsam ne yapmalıyım? ", a: "Sayfanın en altındaki İletişim bağlantısından giriş yaparak bize mesaj gönderebilirsin. Sorunu kısaca anlatman yeterli, e-posta adresin mesajla birlikte bize ulaşır ve sana oradan dönüş yapılır." },
+];
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(null);
