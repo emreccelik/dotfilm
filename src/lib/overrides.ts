@@ -64,7 +64,6 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
 
 
 
-
   "tv:1396": {
     poster: "https://image.tmdb.org/t/p/original/m9qXTc8EEKkd2mb3QUajlKGr6YQ.jpg",
     backdrop:"https://image.tmdb.org/t/p/original/n3u3kgNttY1F5Ixi5bMY9BwZImQ.jpg",
@@ -84,6 +83,11 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
     poster: "https://image.tmdb.org/t/p/original/4y7tk9MlXCetbsYHumoan6XQPtl.jpg",
     backdrop:"https://image.tmdb.org/t/p/original/rXiVoX5oYVlA2m1zPu64YhaWuTM.jpg",
   }, //altered carbon
+
+  "tv:247718": {
+    poster: "https://image.tmdb.org/t/p/original/ltHHEnkP78mT8vMDEQeMrB94jxP.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/vwrMjscgi6ylLXLLqLTtAedu5UV.jpg",
+  }, //mobland
 
 
 
