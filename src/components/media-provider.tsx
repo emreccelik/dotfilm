@@ -52,10 +52,15 @@ export function MediaProvider({ children }: { children: ReactNode }) {
     [lib],
   );
 
-  const saveProgress = useCallback(
-    (progress: number, duration: number) => {
-      const s = current.current;
+    const saveProgress = useCallback(
+    (progress: number, duration: number, season?: number, episode?: number) => {
+      let s = current.current;
       if (!s) return;
+      // Oynatıcı bölüm bilgisini yolluyorsa ve bölüm değiştiyse kaydı ona göre güncelle
+      if (s.media.media_type === "tv" && season && episode && (season !== s.season || episode !== s.episode)) {
+        s = { ...s, season, episode, episodeTitle: undefined };
+        current.current = s;
+      }
       lib.recordPlay(s.media, { season: s.season, episode: s.episode, episodeTitle: s.episodeTitle, progress, duration });
     },
     [lib],

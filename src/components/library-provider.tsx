@@ -56,16 +56,22 @@ const toEntry = (list: ListType, m: MediaRef): LibraryItem => ({
 const same = (i: LibraryItem, list: ListType, m: Pick<MediaRef, "id" | "media_type">) =>
   i.list_type === list && i.tmdb_id === m.id && i.media_type === m.media_type;
 
-async function post(entry: LibraryItem) {
-  const res = await fetch("/api/library", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(entry),
-  });
-  if (!res.ok) {
-    const d = await res.json().catch(() => ({}));
-    throw new Error(d.error ?? "");
-  }
+let queue: Promise<unknown> = Promise.resolve();
+function post(entry: LibraryItem) {
+  const run = async () => {
+    const res = await fetch("/api/library", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+    });
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      throw new Error(d.error ?? "");
+    }
+  };
+  const p = queue.then(run, run);
+  queue = p.catch(() => {});
+  return p;
 }
 
 export function LibraryProvider({ children }: { children: ReactNode }) {
@@ -73,13 +79,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<LibraryItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!isLoaded) return;
-    if (!isSignedIn) {
-      setItems([]);
-      setLoading(false);
-      return;
-    }
+    const load = useCallback(() => {
     fetch("/api/library")
       .then((r) => r.json())
       .then((d) => {
@@ -88,7 +88,26 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => toast.error("Alanın yüklenemedi", { id: "lib-load" }))
       .finally(() => setLoading(false));
-  }, [isLoaded, isSignedIn]);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    if (!isSignedIn) {
+      setItems([]);
+      setLoading(false);
+      return;
+    }
+    load();
+  }, [isLoaded, isSignedIn, load]);
+
+  useEffect(() => {
+    if (!isSignedIn) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") load();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [isSignedIn, load]);
 
   const requireAuth = useCallback(() => {
     if (isSignedIn) return true;

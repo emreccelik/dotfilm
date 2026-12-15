@@ -97,14 +97,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
 
               <div className="relative aspect-video w-full shrink-0 bg-neutral-900 md:aspect-2/1">
                 {m.backdrop_path && (
-                  <Image
-                    src={img(m.backdrop_path, "original")!}
-                    alt=""
-                    fill
-                    quality={90}
-                    sizes="(min-width: 1536px) 64rem, (min-width: 768px) 56rem, 100vw"
-                    className="object-cover"
-                  />
+                <Image src={img(m.backdrop_path, "original")!} alt="" fill unoptimized className="object-cover" />
                 )}
                 <div className="absolute inset-0 bg-linear-to-t from-neutral-950 from-5% via-neutral-950/70 via-30% to-transparent to-75%" />
 <div className="absolute inset-0 bg-linear-to-r from-neutral-950/60 to-transparent" />

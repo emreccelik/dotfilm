@@ -35,7 +35,7 @@ export default function Hero({ items }: { items: Media[] }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.9 }}
         >
-          <Image src={img(m.backdrop_path, "original")!} alt={m.title} fill priority sizes="100vw" className="object-cover" />
+          <Image src={img(m.backdrop_path, "original")!} alt={m.title} fill priority unoptimized sizes="100vw" className="object-cover" />
         </motion.div>
       </AnimatePresence>
 
