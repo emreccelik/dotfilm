@@ -21,8 +21,8 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
   }, //odyssey
 
   "movie:1170608":{
-    poster: "https://image.tmdb.org/t/p/original/daC6xID4gz0tupG8BW79Peb6W1T.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/3IK4GZbqdvpiEYQTJ4YMIcewIUw.jpg",
+    poster: "https://image.tmdb.org/t/p/original/ulr0pcvjJpCkoX3HrYIJo4gViG1.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/whWksgptfe5RkPhPRf0n9v3U5ES.jpg",
   }, //dune
 
      "movie:1400940": {
@@ -86,7 +86,7 @@ export const OVERRIDES: Record<string, { poster?: string; backdrop?: string }> =
 
   "tv:247718": {
     poster: "https://image.tmdb.org/t/p/original/ltHHEnkP78mT8vMDEQeMrB94jxP.jpg",
-    backdrop:"https://image.tmdb.org/t/p/original/vwrMjscgi6ylLXLLqLTtAedu5UV.jpg",
+    backdrop:"https://image.tmdb.org/t/p/original/9kvItFkYpWtPvHn3n1lPtbX6V8H.jpg",
   }, //mobland
 
 
