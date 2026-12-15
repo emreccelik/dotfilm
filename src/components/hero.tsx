@@ -12,12 +12,14 @@ import { img } from "@/lib/image";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/types/media";
 import CircleButton from "@/components/circle-button";
+import { useArt } from "@/components/artwork-provider";
 
 export default function Hero({ items }: { items: Media[] }) {
   const [i, setI] = useState(0);
   const { openInfo, openPlayer } = useMedia();
   const lib = useLibrary();
   const m = items[i];
+  const art = useArt(m);
   if (!m) return null;
 
   const go = (d: number) => setI((i + d + items.length) % items.length);
@@ -35,7 +37,7 @@ export default function Hero({ items }: { items: Media[] }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.9 }}
         >
-          <Image src={img(m.backdrop_path, "original")!} alt={m.title} fill priority unoptimized sizes="100vw" className="object-cover" />
+          <Image src={img(art.backdrop, "original")!} alt={m.title} fill priority unoptimized sizes="100vw" className="object-cover" />
         </motion.div>
       </AnimatePresence>
 

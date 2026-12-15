@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Bookmark, Eye, Heart, Play, Star, X } from "lucide-react";
+import { Bookmark, Eye, Heart, Play, Star, X, Pencil } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -18,14 +18,16 @@ import { cn } from "@/lib/utils";
 import type { ListType, Media, PlayOpts } from "@/types/media";
 import { MOVIE_GENRES, TV_GENRES } from "@/lib/genres";
 import CircleButton from "@/components/circle-button";
+import { useArt } from "@/components/artwork-provider";
 
 interface Props {
   media: Media | null;
   onClose: () => void;
   onPlay: (m: Media, opts?: PlayOpts) => void;
+  onEditArt: (m: Media) => void;
 }
 
-export default function MediaModal({ media, onClose, onPlay }: Props) {
+export default function MediaModal({ media, onClose, onPlay, onEditArt }: Props) {
   const router = useRouter();
   const lib = useLibrary();
   const [detail, setDetail] = useState<Media | null>(null);
@@ -44,6 +46,7 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
   }, [media]);
 
   const m = detail ?? media;
+  const art = useArt(m ?? undefined);
   const tv = m?.media_type === "tv";
   const on = (list: ListType) => (m ? lib.has(list, m) : false);
   const genres = m
@@ -96,8 +99,8 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
               )}
 
               <div className="relative aspect-video w-full shrink-0 bg-neutral-900 md:aspect-2/1">
-                {m.backdrop_path && (
-                <Image src={img(m.backdrop_path, "original")!} alt="" fill unoptimized className="object-cover" />
+                {art.backdrop && (
+                <Image src={img(art.backdrop, "original")!} alt="" fill unoptimized className="object-cover" />
                 )}
                 <div className="absolute inset-0 bg-linear-to-t from-neutral-950 from-5% via-neutral-950/70 via-30% to-transparent to-75%" />
 <div className="absolute inset-0 bg-linear-to-r from-neutral-950/60 to-transparent" />
@@ -156,6 +159,14 @@ export default function MediaModal({ media, onClose, onPlay }: Props) {
                     className="md:size-12"
                   >
                     <Eye className={cn("size-4 md:size-5", on("watched") && "stroke-3")} />
+                  </CircleButton>
+
+                    <CircleButton
+                    label="Görselleri düzenle"
+                    onClick={() => lib.requireAuth() && onEditArt(m)}
+                    className="md:size-12"
+                  >
+                    <Pencil className="size-4 md:size-5" />
                   </CircleButton>
                 </div>
 

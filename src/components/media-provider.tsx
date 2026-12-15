@@ -5,6 +5,7 @@ import type { Media, PlayerState, PlayOpts } from "@/types/media";
 import { useLibrary } from "@/components/library-provider";
 import MediaModal from "@/components/media-modal";
 import PlayerDialog from "@/components/player-dialog";
+import ArtworkPicker from "@/components/artwork-picker";
 
 interface Ctx {
   openInfo: (m: Media) => void;
@@ -24,6 +25,12 @@ export function MediaProvider({ children }: { children: ReactNode }) {
   const [player, setPlayer] = useState<PlayerState | null>(null);
   const current = useRef<PlayerState | null>(null);
   const lib = useLibrary();
+
+    const [art, setArt] = useState<Media | null>(null);
+  const openArtwork = useCallback((m: Media) => {
+    setInfo(null);
+    setArt(m);
+  }, []);
 
   const openPlayer = useCallback(
     (m: Media, opts?: PlayOpts) => {
@@ -71,7 +78,14 @@ export function MediaProvider({ children }: { children: ReactNode }) {
   return (
     <MediaContext.Provider value={value}>
       {children}
-      <MediaModal media={info} onClose={() => setInfo(null)} onPlay={openPlayer} />
+      <MediaModal onEditArt={openArtwork} media={info} onClose={() => setInfo(null)} onPlay={openPlayer} />
+        <ArtworkPicker
+        media={art}
+        onClose={() => {
+          if (art) setInfo(art);
+          setArt(null);
+        }}
+      />
       <PlayerDialog player={player} onClose={() => setPlayer(null)} onProgress={saveProgress} />
     </MediaContext.Provider>
   );

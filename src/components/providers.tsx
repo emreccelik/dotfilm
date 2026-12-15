@@ -5,6 +5,7 @@ import { Toaster } from "react-hot-toast";
 import { LibraryProvider } from "@/components/library-provider";
 import { MediaProvider } from "@/components/media-provider";
 import { useEffect } from "react";
+import { ArtworkProvider } from "@/components/artwork-provider";
 
 export default function Providers({ children }: { children: ReactNode }) {
     useEffect(() => {
@@ -17,6 +18,7 @@ export default function Providers({ children }: { children: ReactNode }) {
   
   return (
     <LibraryProvider>
+  <ArtworkProvider>
       <MediaProvider>
         {children}
         <Toaster
@@ -28,6 +30,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 }}
         />
       </MediaProvider>
-    </LibraryProvider>
+    </ArtworkProvider>
+</LibraryProvider>
   );
 }

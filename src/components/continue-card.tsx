@@ -8,10 +8,12 @@ import { img } from "@/lib/image";
 import { epCode, toMedia } from "@/lib/library-utils";
 import { cn } from "@/lib/utils";
 import type { LibraryItem } from "@/types/media";
+import { useArt } from "@/components/artwork-provider";
 
 export default function ContinueCard({ item, onRemove, className }: { item: LibraryItem; onRemove?: () => void; className?: string }) {
   const { openPlayer } = useMedia();
-  const src = img(item.backdrop_path, "w780") ?? img(item.poster_path, "w342");
+  const art = useArt({ id: item.tmdb_id, media_type: item.media_type, poster_path: item.poster_path, backdrop_path: item.backdrop_path ?? null });
+  const src = img(art.backdrop, "w780") ?? img(art.poster, "w342");
   const pct = item.duration && item.progress ? Math.min(100, Math.round((item.progress / item.duration) * 100)) : 0;
   const sub =
     item.media_type === "tv" && item.season

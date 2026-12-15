@@ -7,10 +7,12 @@ import { useMedia } from "@/components/media-provider";
 import { img } from "@/lib/image";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/types/media";
+import { useArt } from "@/components/artwork-provider";
 
 export default function PosterCard({ media, className, children }: { media: Media; className?: string; children?: ReactNode }) {
   const { openInfo } = useMedia();
-  const poster = img(media.poster_path, "w342");
+    const art = useArt(media);
+  const poster = img(art.poster, "w500");
 
   return (
     <div className={cn("group relative", className)}>
