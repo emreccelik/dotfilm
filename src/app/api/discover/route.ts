@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
   const q = sp.get("q")?.trim() ?? "";
 
   try {
-        if (type === "person" || type === "director") {
+    if (type === "person" || type === "director") {
       const toPerson = (p: RawPerson) => ({
         id: p.id,
         media_type: "person",
@@ -32,8 +32,22 @@ export async function GET(req: NextRequest) {
       });
       const withPhoto = (p: RawPerson) => !!p.profile_path;
 
+      // Oyuncular: TMDB'nin popüler listesi ya da arama, fotoğrafı olmayanlar elenir
       if (type === "person") {
-              // İlk 20 popüler kişi sayfasından yönetmenleri toplar (sayfalar 30 dk önbellekte kalır)
+        const d = await tmdb<Page<RawPerson>>(q ? "/search/person" : "/person/popular", { query: q, page });
+        return NextResponse.json({ results: d.results.filter(withPhoto).map(toPerson), total_pages: d.total_pages });
+      }
+
+      // Yönetmen arama
+      if (q) {
+        const d = await tmdb<Page<RawPerson>>("/search/person", { query: q, page });
+        return NextResponse.json({
+          results: d.results.filter((p) => withPhoto(p) && p.known_for_department === "Directing").map(toPerson),
+          total_pages: d.total_pages,
+        });
+      }
+
+      // Yönetmen listesi: ilk 20 popüler kişi sayfasından yönetmenleri toplar (sayfalar 30 dk önbellekte kalır)
       const POOL = 20;
       const SIZE = 12;
       const pg = Number(page);
@@ -56,22 +70,6 @@ export async function GET(req: NextRequest) {
         results: directors.slice((pg - 1) * SIZE, pg * SIZE).map(toPerson),
         total_pages: Math.max(1, Math.ceil(directors.length / SIZE)),
       });
-      }
-
-      if (q) {
-        const d = await tmdb<Page<RawPerson>>("/search/person", { query: q, page });
-        return NextResponse.json({
-          results: d.results.filter((p) => withPhoto(p) && p.known_for_department === "Directing").map(toPerson),
-          total_pages: d.total_pages,
-        });
-      }
-
-            // Tek TMDB isteği: popüler kişiler arasından fotoğrafı olan yönetmenler
-      const d = await tmdb<Page<RawPerson>>("/person/popular", { page });
-      return NextResponse.json({
-        results: d.results.filter((p) => withPhoto(p) && p.known_for_department === "Directing").map(toPerson),
-        total_pages: d.total_pages,
-      });
     }
 
     const t: MediaType = type === "tv" ? "tv" : "movie";
@@ -80,7 +78,6 @@ export async function GET(req: NextRequest) {
     const year = sp.get("year") ?? undefined;
     const country = sp.get("country") ?? undefined;
     const sort = sp.get("sort") ?? "popularity.desc";
-
 
     // Arama varken TMDB filtrelerin hepsini desteklemez: tür + puanı biz süzeriz.
     if (q) {
@@ -95,7 +92,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ results: await onlyUsable(results), total_pages: d.total_pages });
     }
 
-        const dateField = t === "movie" ? "primary_release_date" : "first_air_date";
+    const dateField = t === "movie" ? "primary_release_date" : "first_air_date";
     const today = new Date().toISOString().slice(0, 10);
     const monthAgo = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
     const airing = t === "tv" && sort === "airing.desc";
