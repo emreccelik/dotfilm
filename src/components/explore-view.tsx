@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import type { Media, Person } from "@/types/media";
 import PersonModal from "@/components/person-modal";
 
-type Kind = "movie" | "tv" | "person";
+type Kind = "movie" | "tv" | "person" | "director";
 type Item = Media | Person;
 
 const keyOf = (i: Item) => `${i.media_type}-${i.id}`;
@@ -26,6 +26,7 @@ const KINDS = [
   { value: "movie", label: "Film" },
   { value: "tv", label: "Dizi" },
   { value: "person", label: "Oyuncu" },
+  { value: "director", label: "Yönetmen" },
 ];
 const SORTS = [
   { value: "popularity.desc", label: "En popüler" },
@@ -186,8 +187,8 @@ export default function ExploreView({ initialType, initialGenre, initialQuery, i
     { value: "all", label: "Tümü" },
     ...Object.entries(kind === "tv" ? TV_GENRES : MOVIE_GENRES).map(([id, name]) => ({ value: id, label: name })),
   ];
-  const isPerson = kind === "person";
-  const heading = kind === "movie" ? "Filmleri" : kind === "tv" ? "Dizileri" : "Oyuncuları";
+  const isPerson = kind === "person" || kind === "director";
+  const heading = kind === "movie" ? "Filmleri" : kind === "tv" ? "Dizileri" : kind === "director" ? "Yönetmenleri" : "Oyuncuları";
 
   return (
     <div className="flex min-h-dvh flex-col gap-6 px-4 pt-24 md:flex-row md:px-12">
@@ -206,7 +207,7 @@ export default function ExploreView({ initialType, initialGenre, initialQuery, i
             <Input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder={isPerson ? "Oyuncu ara..." : kind === "tv" ? "Dizi ara..." : "Film ara..."}
+              placeholder={isPerson ? (kind === "director" ? "Yönetmen ara..." : "Oyuncu ara...") : kind === "tv" ? "Dizi ara..." : "Film ara..."}
               className="border-white/10 bg-neutral-900 pl-9 text-white"
             />
           </div>
