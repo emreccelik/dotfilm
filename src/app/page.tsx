@@ -17,6 +17,22 @@ function shuffle<T>(arr: T[]) {
   return a;
 }
 
+const HERO_SORTS = ["popularity.desc", "vote_average.desc", "vote_count.desc"];
+
+async function heroPool() {
+  const sort = HERO_SORTS[Math.floor(Math.random() * HERO_SORTS.length)];
+  const pages = await Promise.all(
+    [1, 2, 3].map(() =>
+      list(
+        "/discover/movie",
+        { "vote_average.gte": 7, "vote_count.gte": 1000, sort_by: sort, page: Math.ceil(Math.random() * 15) },
+        "movie",
+      ).catch(() => [] as Media[]),
+    ),
+  );
+  return pages.flat();
+}
+
 const safe = (p: Promise<Media[]>) =>
   p.then(onlyUsable).catch((e) => {
     console.error(e);
@@ -27,15 +43,7 @@ export default async function HomePage() {
   const since = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
   const [pool, fresh, trendMovies, trendTv, popularTv] = await Promise.all([
-    safe(
-      list("/discover/movie", {
-        "primary_release_date.gte": since,
-        "vote_average.gte": 6.5,
-        "vote_count.gte": 150,
-        sort_by: "popularity.desc",
-        page: Math.ceil(Math.random() * 5),
-      }, "movie"),
-    ),
+    safe(heroPool()),
     safe(list("/movie/now_playing", { region: "TR" }, "movie")),
     safe(list("/trending/movie/week", {}, "movie")),
     safe(list("/trending/tv/week", {}, "tv")),

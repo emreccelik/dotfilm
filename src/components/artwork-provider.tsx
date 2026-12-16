@@ -10,6 +10,7 @@ interface Art {
 }
 
 interface Ctx {
+  loading: boolean;
   get: (type: string, id: number) => Art | undefined;
   save: (type: "movie" | "tv", id: number, art: Art) => Promise<boolean>;
 }
@@ -33,11 +34,13 @@ export function useArt(m?: { id: number; media_type: string; poster_path: string
 export function ArtworkProvider({ children }: { children: ReactNode }) {
   const { isLoaded, isSignedIn } = useUser();
   const [map, setMap] = useState<Record<string, Art>>({});
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+    useEffect(() => {
     if (!isLoaded) return;
     if (!isSignedIn) {
       setMap({});
+      setLoading(false);
       return;
     }
     fetch("/api/artwork")
@@ -48,7 +51,8 @@ export function ArtworkProvider({ children }: { children: ReactNode }) {
         for (const r of rows) m[key(r.media_type, r.tmdb_id)] = { poster: r.poster_path, backdrop: r.backdrop_path };
         setMap(m);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, [isLoaded, isSignedIn]);
 
   const get = useCallback((type: string, id: number) => map[key(type, id)], [map]);
@@ -78,6 +82,6 @@ export function ArtworkProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ get, save }), [get, save]);
+    const value = useMemo(() => ({ get, save, loading }), [get, save, loading]);
   return <ArtworkContext.Provider value={value}>{children}</ArtworkContext.Provider>;
 }

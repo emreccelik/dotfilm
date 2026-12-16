@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { Bookmark, ChevronLeft, ChevronRight, Info, Play, Star } from "lucide-react";
+import { Bookmark, ChevronLeft, ChevronRight, Info, Play, Star, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLibrary } from "@/components/library-provider";
 import { useMedia } from "@/components/media-provider";
@@ -12,7 +12,7 @@ import { img } from "@/lib/image";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/types/media";
 import CircleButton from "@/components/circle-button";
-import { useArt } from "@/components/artwork-provider";
+import { useArt, useArtwork } from "@/components/artwork-provider";
 
 export default function Hero({ items }: { items: Media[] }) {
   const [i, setI] = useState(0);
@@ -20,6 +20,8 @@ export default function Hero({ items }: { items: Media[] }) {
   const lib = useLibrary();
   const m = items[i];
   const art = useArt(m);
+  const { loading: artLoading } = useArtwork();
+  const busy = lib.loading || artLoading;
   if (!m) return null;
 
   const go = (d: number) => setI((i + d + items.length) % items.length);
@@ -92,6 +94,23 @@ export default function Hero({ items }: { items: Media[] }) {
           <ChevronRight className="size-5" />
         </Button>
       </div>
+            <AnimatePresence>
+        {busy && (
+          <motion.div
+            key="loader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-black"
+          >
+            <span className="text-2xl font-bold tracking-tight">
+              <span className="text-white">dot</span>
+              <span className="text-neutral-400">film</span>
+            </span>
+            <Loader2 className="size-7 animate-spin text-white/70" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

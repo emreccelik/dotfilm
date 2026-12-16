@@ -45,27 +45,12 @@ export async function GET(req: NextRequest) {
         });
       }
 
-      // Popüler kişilerden yönetmenlik bölümü olanları süz (her sayfa için 8 TMDB sayfası taranır)
-      const PER = 8;
-      const pg = Number(page);
-      const pages = await Promise.all(
-        Array.from({ length: PER }, (_, i) =>
-          tmdb<Page<RawPerson>>("/person/popular", { page: (pg - 1) * PER + i + 1 }).catch(
-            () => ({ results: [], total_pages: 0 }) as Page<RawPerson>,
-          ),
-        ),
-      );
-      const seen = new Set<number>();
-      const results = pages
-        .flatMap((p) => p.results)
-        .filter((p) => {
-          if (!withPhoto(p) || p.known_for_department !== "Directing" || seen.has(p.id)) return false;
-          seen.add(p.id);
-          return true;
-        })
-        .sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0))
-        .map(toPerson);
-      return NextResponse.json({ results, total_pages: Math.floor(500 / PER) });
+            // Tek TMDB isteği: popüler kişiler arasından fotoğrafı olan yönetmenler
+      const d = await tmdb<Page<RawPerson>>("/person/popular", { page });
+      return NextResponse.json({
+        results: d.results.filter((p) => withPhoto(p) && p.known_for_department === "Directing").map(toPerson),
+        total_pages: d.total_pages,
+      });
     }
 
     const t: MediaType = type === "tv" ? "tv" : "movie";
