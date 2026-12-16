@@ -3,6 +3,7 @@ import MediaRow from "@/components/media-row";
 import { list } from "@/lib/tmdb";
 import { onlyUsable } from "@/lib/usable";
 import type { Media } from "@/types/media";
+import { listUsable } from "@/lib/usable";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +25,8 @@ async function airingNow() {
 
 export default async function DizilerPage() {
   const [trend, popular, airing] = await Promise.all([
-    safe(list("/trending/tv/week", {}, "tv")),
-    safe(list("/tv/popular", {}, "tv")),
+    listUsable("/trending/tv/week", {}, "tv").catch(() => [] as Media[]),
+    listUsable("/tv/popular", {}, "tv").catch(() => [] as Media[]),
     airingNow().catch(() => [] as Media[]),
   ]);
 

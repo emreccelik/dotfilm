@@ -26,8 +26,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     const season = seasons.some((s) => s.number === wanted) ? wanted : seasons[0]?.number;
     if (season === undefined) return NextResponse.json({ seasons, season: null, episodes: [] });
 
-    const data = await tmdb<RawSeason>(`/tv/${id}/season/${season}`);
-    const episodes = (data.episodes ?? []).map((e) => ({
+        const data = await tmdb<RawSeason>(`/tv/${id}/season/${season}`);
+    let eps = data.episodes ?? [];
+    if (eps.some((e) => !e.overview)) {
+      const en = await tmdb<RawSeason>(`/tv/${id}/season/${season}`, { language: "en-US" }).catch(() => ({}) as RawSeason);
+      const byNum = new Map((en.episodes ?? []).map((e) => [e.episode_number, e] as const));
+      eps = eps.map((e) => ({ ...e, overview: e.overview || byNum.get(e.episode_number)?.overview || "" }));
+    }
+    const episodes = eps.map((e) => ({
       number: e.episode_number,
       name: e.name,
       overview: e.overview,

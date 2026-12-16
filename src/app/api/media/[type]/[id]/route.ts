@@ -11,6 +11,10 @@ export async function GET(
   }
   try {
     const d = await tmdb<Raw>(`/${type}/${id}`);
+      if (!d.overview) {
+      const en = await tmdb<Raw>(`/${type}/${id}`, { language: "en-US" }).catch(() => null);
+      if (en?.overview) d.overview = en.overview;
+    }
     return NextResponse.json(normalize(d, type));
   } catch {
     return NextResponse.json({ error: "not found" }, { status: 404 });
