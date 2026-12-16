@@ -47,29 +47,27 @@ export async function GET(req: NextRequest) {
         });
       }
 
-      // Yönetmen listesi: ilk 20 popüler kişi sayfasından yönetmenleri toplar (sayfalar 30 dk önbellekte kalır)
-      const POOL = 20;
-      const SIZE = 12;
-      const pg = Number(page);
-      const pages = await Promise.all(
-        Array.from({ length: POOL }, (_, i) =>
-          tmdb<Page<RawPerson>>("/person/popular", { page: i + 1 }).catch(
-            () => ({ results: [], total_pages: 0 }) as Page<RawPerson>,
-          ),
+            // Yönetmen listesi: popüler filmlerin yönetmenleri (sayfa başına 20 film, önbellekli)
+      const movies = await tmdb<Page<{ id: number }>>("/discover/movie", {
+        sort_by: "popularity.desc",
+        "vote_count.gte": 500,
+        page,
+      });
+      const credits = await Promise.all(
+        movies.results.map((m) =>
+          tmdb<{ crew?: (RawPerson & { job?: string })[] }>(`/movie/${m.id}/credits`).catch(() => ({ crew: [] as (RawPerson & { job?: string })[] })),
         ),
       );
-      const directors = Array.from(
-        new Map(
-          pages
-            .flatMap((p) => p.results)
-            .filter((p) => withPhoto(p) && p.known_for_department === "Directing")
-            .map((p) => [p.id, p] as const),
-        ).values(),
-      );
-      return NextResponse.json({
-        results: directors.slice((pg - 1) * SIZE, pg * SIZE).map(toPerson),
-        total_pages: Math.max(1, Math.ceil(directors.length / SIZE)),
-      });
+      const seen = new Set<number>();
+      const results = credits
+        .flatMap((c) => (c.crew ?? []).filter((p) => p.job === "Director"))
+        .filter((p) => {
+          if (!withPhoto(p) || seen.has(p.id)) return false;
+          seen.add(p.id);
+          return true;
+        })
+        .map((p) => toPerson({ ...p, known_for_department: "Directing" }));
+      return NextResponse.json({ results, total_pages: Math.min(movies.total_pages, 500) });
     }
 
     const t: MediaType = type === "tv" ? "tv" : "movie";
