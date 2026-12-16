@@ -33,8 +33,29 @@ export async function GET(req: NextRequest) {
       const withPhoto = (p: RawPerson) => !!p.profile_path;
 
       if (type === "person") {
-        const d = await tmdb<Page<RawPerson>>(q ? "/search/person" : "/person/popular", { query: q, page });
-        return NextResponse.json({ results: d.results.filter(withPhoto).map(toPerson), total_pages: d.total_pages });
+              // İlk 20 popüler kişi sayfasından yönetmenleri toplar (sayfalar 30 dk önbellekte kalır)
+      const POOL = 20;
+      const SIZE = 12;
+      const pg = Number(page);
+      const pages = await Promise.all(
+        Array.from({ length: POOL }, (_, i) =>
+          tmdb<Page<RawPerson>>("/person/popular", { page: i + 1 }).catch(
+            () => ({ results: [], total_pages: 0 }) as Page<RawPerson>,
+          ),
+        ),
+      );
+      const directors = Array.from(
+        new Map(
+          pages
+            .flatMap((p) => p.results)
+            .filter((p) => withPhoto(p) && p.known_for_department === "Directing")
+            .map((p) => [p.id, p] as const),
+        ).values(),
+      );
+      return NextResponse.json({
+        results: directors.slice((pg - 1) * SIZE, pg * SIZE).map(toPerson),
+        total_pages: Math.max(1, Math.ceil(directors.length / SIZE)),
+      });
       }
 
       if (q) {

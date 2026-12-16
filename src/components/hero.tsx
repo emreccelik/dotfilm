@@ -103,11 +103,7 @@ export default function Hero({ items }: { items: Media[] }) {
             transition={{ duration: 0.4 }}
             className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-black"
           >
-            <span className="text-2xl font-bold tracking-tight">
-              <span className="text-white">dot</span>
-              <span className="text-neutral-400">film</span>
-            </span>
-            <Loader2 className="size-7 animate-spin text-white/70" />
+            <Loader2 className="size-10 animate-spin text-white/70" />
           </motion.div>
         )}
       </AnimatePresence>
